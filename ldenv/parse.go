@@ -26,6 +26,22 @@ var (
 	errInvalidValueType = fmt.Errorf(`invalid value type`)
 )
 
+// Parse 从环境变量解析 p 指向的结构体字段。
+//
+// p 必须是非 nil 的结构体指针。支持的字段类型：
+//   - 有符号整数、无符号整数、浮点数、bool 和 string
+//   - time.Duration、ldtime.Duration 和 time.Time
+//   - 实现 interface{ Parse(raw []byte) error } 的自定义类型
+//
+// 字段也可以是上述类型的指针；nil 指针会在解析时分配。字段类型实现
+// 该接口时，可使用自定义解析。其他类型（如切片、映射和嵌套结构体）不支持，
+// 除非实现该接口。
+//
+// ldenv 标签支持以下选项：
+//   - name：指定环境变量名；默认使用字段名转换成的大写 snake_case。
+//   - default：环境变量未设置或为空时使用的默认值。
+//   - layout：指定 time.Time 的解析格式。
+//   - lower、upper：将 string 字段的值转换为小写或大写。
 func Parse(p any) error {
 	v := reflect.ValueOf(p)
 	if v.Kind() != reflect.Ptr || v.IsNil() || v.Elem().Kind() != reflect.Struct {
