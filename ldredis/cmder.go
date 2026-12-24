@@ -27,7 +27,7 @@ type Cmder interface {
 	// SetFirstKeyPos(int8)
 }
 
-type valCmder[V any] interface {
+type ValueCmder[V any] interface {
 	Cmder
 
 	Result() (V, error)
@@ -36,7 +36,7 @@ type valCmder[V any] interface {
 }
 
 type BoolCmder interface {
-	valCmder[bool]
+	ValueCmder[bool]
 
 	// Result() (bool, error)
 	// SetVal(val bool)
@@ -44,7 +44,7 @@ type BoolCmder interface {
 }
 
 type IntCmder interface {
-	valCmder[int64]
+	ValueCmder[int64]
 
 	// Result() (int64, error)
 	// SetVal(val int64)
@@ -54,7 +54,7 @@ type IntCmder interface {
 }
 
 type StringCmder interface {
-	valCmder[string]
+	ValueCmder[string]
 
 	// Result() (string, error)
 	// SetVal(val string)
@@ -69,4 +69,28 @@ type StringCmder interface {
 	// Scan(val any) error
 	// Time() (time.Time, error)
 	// Uint64() (uint64, error)
+}
+
+type FloatCmder interface {
+	ValueCmder[float64]
+}
+
+type BoolSliceCmder interface {
+	ValueCmder[[]bool]
+}
+
+type IntSliceCmder interface {
+	ValueCmder[[]int64]
+}
+
+type FloatSliceCmder interface {
+	ValueCmder[[]float64]
+}
+
+type StringSliceCmder interface {
+	ValueCmder[[]string]
+}
+
+type MapStringStringCmder interface {
+	ValueCmder[map[string]string]
 }
