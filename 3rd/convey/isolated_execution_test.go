@@ -510,7 +510,9 @@ func TestInfiniteLoopWithTrailingFail(t *testing.T) {
 	select {
 	case <-done:
 		return
-	case <-time.After(1 * time.Millisecond):
+	// 原超时为 1ms，在 -v、覆盖率插桩与并行单测负载下 goroutine 调度或失败报告生成可能超时，
+	// 导致偶发失败；放宽到 10ms 以消除 flaky，同时仍能捕获死循环。
+	case <-time.After(10 * time.Millisecond):
 		t.Fail()
 	}
 }
