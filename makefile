@@ -99,6 +99,10 @@ go-test-report: go-test-report-dir
 	$(GO) tool cover -html $(GO_TEST_REPORT_DIR)/go-coverage.out \
 		-o $(GO_TEST_REPORT_DIR)/go-coverage.html
 
+.PHONY: coverage
+coverage: go-test
+	git-diff-go-coverage -file "$(GO_TEST_REPORT_DIR)/go-coverage.out"
+
 .PHONY: setup
 setup:
 	git submodule init
