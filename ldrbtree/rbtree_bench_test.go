@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/distroy/ldgo-base/internal/cmp_"
+	"github.com/distroy/ldgo-base/internal/cmp_i0"
 	"github.com/distroy/ldgo-base/ldrand"
 )
 
@@ -27,7 +27,7 @@ func benchmarkRBTree_Insert(b *testing.B, size int) {
 		b.RunParallel(func(p *testing.PB) {
 			for p.Next() {
 				rbtree := &RBTree[int]{
-					Compare: func(a, b int) int { return cmp_.CompareComparable(a, b) },
+					Compare: func(a, b int) int { return cmp_i0.CompareComparable(a, b) },
 				}
 				for i := 0; i < size; i++ {
 					rbtree.Insert(ldrand.Int())
@@ -41,7 +41,7 @@ func benchmarkRBTree_Insert(b *testing.B, size int) {
 
 func benchmarkRBTree_Search(b *testing.B, size int) {
 	rbtree := &RBTree[int]{
-		Compare: func(a, b int) int { return cmp_.CompareComparable(a, b) },
+		Compare: func(a, b int) int { return cmp_i0.CompareComparable(a, b) },
 	}
 	for i := 0; i < size; i++ {
 		rbtree.Insert(ldrand.Int())

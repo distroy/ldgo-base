@@ -4,7 +4,7 @@
 
 package ldcmp
 
-import "github.com/distroy/ldgo-base/internal/cmp_"
+import "github.com/distroy/ldgo-base/internal/cmp_i0"
 
 type Integer interface {
 	~int | ~int8 | ~int16 | ~int32 | ~int64 |
@@ -31,17 +31,17 @@ type Comparer[T any] interface {
 	Compare(b T) int
 }
 
-func Compare(a, b any) int { return cmp_.Compare(a, b) }
+func Compare(a, b any) int { return cmp_i0.Compare(a, b) }
 
-func CompareBool[T ~bool](a, b T) int { return cmp_.CompareBool(a, b) }
+func CompareBool[T ~bool](a, b T) int { return cmp_i0.CompareBool(a, b) }
 
-func CompareString[T ~string](a, b T) int { return cmp_.CompareString(a, b) }
-func CompareBytes[T ~[]byte](a, b T) int  { return cmp_.CompareBytes(a, b) }
+func CompareString[T ~string](a, b T) int { return cmp_i0.CompareString(a, b) }
+func CompareBytes[T ~[]byte](a, b T) int  { return cmp_i0.CompareBytes(a, b) }
 
-func CompareInteger[T Integer](a, b T) int { return cmp_.CompareInteger(a, b) }
-func CompareFloat[T Float](a, b T) int     { return cmp_.CompareComparable(a, b) }
-func CompareNumber[T Number](a, b T) int   { return cmp_.CompareComparable(a, b) }
-func CompareComplex[T Complex](a, b T) int { return cmp_.CompareComplex(a, b) }
+func CompareInteger[T Integer](a, b T) int { return cmp_i0.CompareInteger(a, b) }
+func CompareFloat[T Float](a, b T) int     { return cmp_i0.CompareComparable(a, b) }
+func CompareNumber[T Number](a, b T) int   { return cmp_i0.CompareComparable(a, b) }
+func CompareComplex[T Complex](a, b T) int { return cmp_i0.CompareComplex(a, b) }
 
-func CompareComparer[T Comparer[T]](a, b T) int  { return cmp_.CompareComparer(a, b) }
-func CompareComparable[T Comparable](a, b T) int { return cmp_.CompareComparable(a, b) }
+func CompareComparer[T Comparer[T]](a, b T) int  { return cmp_i0.CompareComparer(a, b) }
+func CompareComparable[T Comparable](a, b T) int { return cmp_i0.CompareComparable(a, b) }

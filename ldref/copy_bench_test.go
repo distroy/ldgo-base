@@ -8,8 +8,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/distroy/ldgo-base/ldref/internal/struct1__"
-	"github.com/distroy/ldgo-base/ldref/internal/struct2__"
+	"github.com/distroy/ldgo-base/ldref/internal/struct1_i1"
+	"github.com/distroy/ldgo-base/ldref/internal/struct2_i1"
 )
 
 /*
@@ -31,10 +31,10 @@ PASS
 ok      github.com/distroy/ldgo/v2/ldref        15.918s
 */
 
-func benchPrepareObjects(n int) []*struct1__.ItemCardData {
-	obj := &struct1__.ItemCardData{}
-	json.Unmarshal(struct1__.JSON_STING, obj)
-	res := make([]*struct1__.ItemCardData, 0, n)
+func benchPrepareObjects(n int) []*struct1_i1.ItemCardData {
+	obj := &struct1_i1.ItemCardData{}
+	json.Unmarshal(struct1_i1.JSON_STING, obj)
+	res := make([]*struct1_i1.ItemCardData, 0, n)
 	for i := 0; i < n; i++ {
 		res = append(res, DeepClone(obj))
 	}
@@ -46,7 +46,7 @@ func benchCopyFunc(b *testing.B, copyFunc func(target, source interface{}, cfg .
 	srcs := benchPrepareObjects(size)
 	{
 		var (
-			target = &struct2__.ItemCardData{}
+			target = &struct2_i1.ItemCardData{}
 			source = srcs[0]
 		)
 		copyFunc(target, source)
@@ -58,7 +58,7 @@ func benchCopyFunc(b *testing.B, copyFunc func(target, source interface{}, cfg .
 		for p.Next() {
 			var (
 				index  = count
-				target = &struct2__.ItemCardData{}
+				target = &struct2_i1.ItemCardData{}
 				source = srcs[index&(size-1)]
 			)
 			count++

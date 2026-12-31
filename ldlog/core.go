@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/distroy/ldgo-base/ldlog/internal/buf__"
-	"github.com/distroy/ldgo-base/ldlog/internal/slogtype__"
+	"github.com/distroy/ldgo-base/ldlog/internal/buf_i1"
+	"github.com/distroy/ldgo-base/ldlog/internal/slogtype_i1"
 )
 
 const (
@@ -82,7 +82,7 @@ func (l *core) buildRecordStr(r *Record) string {
 	if r.NumAttrs() == 0 {
 		return r.Message
 	}
-	buf := buf__.NewBuffer()
+	buf := buf_i1.NewBuffer()
 	defer buf.Free()
 
 	buf.AppendString(strings.TrimSuffix(r.Message, "."))
@@ -92,7 +92,7 @@ func (l *core) buildRecordStr(r *Record) string {
 		buf.AppendString(a.Key)
 		buf.AppendString(":")
 
-		v := slogtype__.GetValuePtr(&a.Value).Resolve()
+		v := slogtype_i1.GetValuePtr(&a.Value).Resolve()
 		v.WriteToBuffer(buf)
 
 		buf.WriteString(", ")

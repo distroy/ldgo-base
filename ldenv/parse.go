@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/distroy/ldgo-base/internal/time_"
+	"github.com/distroy/ldgo-base/internal/time_i0"
 	"github.com/distroy/ldgo-base/ldconv"
 	"github.com/distroy/ldgo-base/ldstr"
 	"github.com/distroy/ldgo-base/ldtags"
@@ -106,17 +106,17 @@ func parseEnvFieldValue(fv reflect.Value, val string, tags ldtags.Tags) error {
 
 	switch v := fv.Addr().Interface().(type) {
 	case *time.Duration:
-		x, err := time_.DurationUnmarshalYaml(ldconv.StrToBytesUnsafe(val))
+		x, err := time_i0.DurationUnmarshalYaml(ldconv.StrToBytesUnsafe(val))
 		*v = x
 		return err
 
 	case *ldtime.Duration:
-		x, err := time_.DurationUnmarshalYaml(ldconv.StrToBytesUnsafe(val))
+		x, err := time_i0.DurationUnmarshalYaml(ldconv.StrToBytesUnsafe(val))
 		*v = ldtime.Duration(x)
 		return err
 
 	case *time.Time:
-		x, err := time.Parse(if_func(layout != "", layout, time_.TimeLayout), val)
+		x, err := time.Parse(if_func(layout != "", layout, time_i0.TimeLayout), val)
 		*v = x
 		return err
 

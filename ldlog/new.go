@@ -8,12 +8,12 @@ import (
 	"io"
 	"os"
 
-	"github.com/distroy/ldgo-base/ldlog/internal/handler__"
+	"github.com/distroy/ldgo-base/ldlog/internal/handler_i1"
 )
 
 func GetLogger(h Handler) *Logger { return newLogger(newCore(h)) }
 
-type HandlerOptions = handler__.Options
+type HandlerOptions = handler_i1.Options
 
 func NewHandler(w io.Writer, opts *HandlerOptions) Handler {
 	if w == nil {
@@ -25,7 +25,7 @@ func NewHandler(w io.Writer, opts *HandlerOptions) Handler {
 			Level:  LevelInfo,
 		}
 	}
-	return handler__.NewHandler(w, opts)
+	return handler_i1.NewHandler(w, opts)
 }
 
 func New(h Handler, opts ...Option) *Logger {

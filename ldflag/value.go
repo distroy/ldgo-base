@@ -13,7 +13,7 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/distroy/ldgo-base/internal/time_"
+	"github.com/distroy/ldgo-base/internal/time_i0"
 	"github.com/distroy/ldgo-base/ldconv"
 	"github.com/distroy/ldgo-base/ldptr"
 )
@@ -163,7 +163,7 @@ func (durationIface) Meta() string                  { return "<duration>" }
 func (durationIface) String(v time.Duration) string { return v.String() }
 func (durationIface) Parse(s string) (time.Duration, error) {
 	b := ldconv.StrToBytesUnsafe(s)
-	if d, err := time_.ParseDurationByNumber(b); err == nil {
+	if d, err := time_i0.ParseDurationByNumber(b); err == nil {
 		return d, nil
 	}
 	return time.ParseDuration(s)

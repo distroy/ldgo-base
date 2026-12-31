@@ -10,11 +10,11 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/distroy/ldgo-base/internal/time_"
+	"github.com/distroy/ldgo-base/internal/time_i0"
 )
 
 const (
-	timeFormat = time_.TimeLayout
+	timeFormat = time_i0.TimeLayout
 )
 
 func ToByte(v any) (byte, error) { return ToUint8(v) }

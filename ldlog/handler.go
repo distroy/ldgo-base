@@ -7,11 +7,11 @@ package ldlog
 import (
 	"log/slog"
 
-	"github.com/distroy/ldgo-base/ldlog/internal/handler__"
+	"github.com/distroy/ldgo-base/ldlog/internal/handler_i1"
 )
 
 var (
-	_ logHandler = (*handler__.Handler)(nil)
+	_ logHandler = (*handler_i1.Handler)(nil)
 )
 
 type logHandler interface {

@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/distroy/ldgo-base/internal/ctx_"
+	"github.com/distroy/ldgo-base/internal/ctx_i0"
 	"github.com/distroy/ldgo-base/ldctx"
 	"github.com/distroy/ldgo-base/ldlog"
 )
@@ -42,7 +42,7 @@ func (c *Client) newSequence() string {
 	if cli != nil {
 		return cli.NewSequence()
 	}
-	return ctx_.NewSequence()
+	return ctx_i0.NewSequence()
 }
 
 func (c *Client) getContext() context.Context {

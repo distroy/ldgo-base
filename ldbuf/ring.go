@@ -5,19 +5,19 @@
 package ldbuf
 
 import (
-	"github.com/distroy/ldgo-base/internal/buf_"
+	"github.com/distroy/ldgo-base/internal/buf_i0"
 )
 
 func MakeRing[T any](n int) Ring[T] {
 	n = max(n, 1)
 	buf := make([]T, n)
 	return Ring[T]{
-		buf: buf_.NewRing(buf),
+		buf: buf_i0.NewRing(buf),
 	}
 }
 
 type Ring[T any] struct {
-	buf *buf_.Ring[T]
+	buf *buf_i0.Ring[T]
 }
 
 func (b Ring[T]) Cap() int  { return b.buf.Cap() }
@@ -43,13 +43,13 @@ func MakeBlockingRing[T any](n int) BlockingRing[T] {
 	n = max(n, 1)
 	buf := make([]T, n)
 	b := BlockingRing[T]{
-		buf: buf_.NewBlockingRing(buf),
+		buf: buf_i0.NewBlockingRing(buf),
 	}
 	return b
 }
 
 type BlockingRing[T any] struct {
-	buf *buf_.BlockingRing[T]
+	buf *buf_i0.BlockingRing[T]
 }
 
 func (b BlockingRing[T]) Cap() int  { return b.buf.Cap() }

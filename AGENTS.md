@@ -7,8 +7,8 @@
 ### 读取顺序（渐进式披露）
 
 1. 先读本文件，获取读取顺序、规则优先级、目录边界与全仓硬规则。
-2. 进入目标子目录前，检查该目录及上级路径是否存在局部 `AGENTS.md`；存在时优先读取局部规则（当前已有 `docs/AGENTS.md`，后续在 `ld*` 包或 `internal/*_` 新增局部入口时需同步更新下方索引）。
-3. 按任务只读取相关上下文：目标 `ld*` 包或 `internal/*_` 的源码与 `_test.go`，需要构建或验证时再读 `makefile`、`.github/workflows/go.yml`；需要规范或架构说明时按 `docs/AGENTS.md` 索引读取。
+2. 进入目标子目录前，检查该目录及上级路径是否存在局部 `AGENTS.md`；存在时优先读取局部规则（当前已有 `docs/AGENTS.md`，后续在 `ld*` 包、`internal/*_i0` 或 `ld*/internal/*_i1` 新增局部入口时需同步更新下方索引）。
+3. 按任务只读取相关上下文：目标 `ld*` 包、`internal/*_i0` 或 `ld*/internal/*_i1` 的源码与 `_test.go`，需要构建或验证时再读 `makefile`、`.github/workflows/go.yml`；需要规范或架构说明时按 `docs/AGENTS.md` 索引读取。
 4. 默认不一次性加载无关包或长文档；仅在需要时通过定向检索（`Grep`、`Glob`、`rg`）按需读取。
 
 ### 上下文索引
@@ -18,11 +18,11 @@
 | `AGENTS.md` | Specification | 根级上下文入口，全仓通用规则与索引 |
 | `makefile`、`.github/workflows/go.yml` | Knowledge | 构建、格式化、认知复杂度与测试的显式入口 |
 | `go.mod`、`go.sum` | Knowledge | module 路径、Go 版本与依赖声明 |
-| `ld*/`、`internal/*_/` | Artifact | 公共包与内部实现，具体行为以源码和测试为准 |
+| `ld*/`、`internal/*_i0/`、`ld*/internal/*_i1/` | Artifact | 公共包、仓库级内部实现与包内私有实现，具体行为以源码和测试为准 |
 | `3rd/`、`ggt/` | Artifact | 内嵌第三方代码与 git 子模块，默认不改动 |
 | `.ggt/config.yaml` | Knowledge | `ggt` 工具链配置，含单测覆盖率、认知复杂度、格式化规则与阈值 |
 | `docs/` | Context | 项目文档目录，局部入口见 `docs/AGENTS.md`，包含 spec、architecture、foundations、operations |
-| `README.md`、`ld*/AGENTS.md`、`internal/*_/AGENTS.md` | Context | 当前不存在；如后续新增需在本索引登记 |
+| `README.md`、`ld*/AGENTS.md`、`internal/*_i0/AGENTS.md`、`ld*/internal/*_i1/AGENTS.md` | Context | 当前不存在；如后续新增需在本索引登记 |
 
 ### docs/ 目录说明
 
@@ -56,7 +56,7 @@
 
 ### 局部 AGENTS.md 约定
 
-当某个 `ld*` 包或 `internal/*_` 目录的规则复杂到需要局部说明时，可在该目录新增 `AGENTS.md`，内容只包括：
+当某个 `ld*` 包、`internal/*_i0` 目录或 `ld*/internal/*_i1` 目录的规则复杂到需要局部说明时，可在该目录新增 `AGENTS.md`，内容只包括：
 
 1. 当前目录的职责边界与不负责的范围；
 2. 本目录的构建、测试命令与注意事项；
@@ -88,7 +88,8 @@
 主要目录：
 
 - `ld*` 顶层包：对外暴露的公共工具包，例如 `ldconv`（类型转换）、`lderr`（统一错误码）、`ldlog`（结构化日志）、`ldctx`（context 与日志桥接）、`ldtime`（时间 / `Duration` 类型）、`ldenv`（环境变量解析）、`ldflag`（命令行 flag）、`ldtags`（struct tag 解析）、`ldredis`（Redis 封装）、`ldrate`（限流）、`ldmetric`（指标）等。
-- `internal/`：仓库内部实现细节，包名统一带 `_` 后缀（如 `time_`、`ctx_`、`cmp_`、`buf_`、`race_`、`jsontag_`），仅供 `ld*` 包内部使用，不对仓库外暴露。
+- `internal/`：仓库级内部实现，目录名与包名统一使用 `_i0` 后缀（如 `time_i0`、`ctx_i0`、`cmp_i0`、`buf_i0`、`race_i0`、`jsontag_i0`），供仓库内多个 `ld*` 包共享，不对仓库外暴露。
+- `ld*/internal/`：单个 `ld*` 包的私有实现，目录名与包名统一使用 `_i1` 后缀（如 `ldlog/internal/handler_i1`、`ldref/internal/struct1_i1`），仅允许所属 `ld*` 包及其子树引用。
 - `3rd/`：本地内嵌的第三方代码（`yaml`、`decimal`、`convey`、`gomonkey`），保持原样，不对外修改。
 - `ggt/`：Git submodule（`github.com/distroy/git-go-tool`），提供 git hook 与 `go-format` / `go-cognitive` 等工具。
 - `makefile`、`go.mod`、`go.sum`：构建与依赖声明。
@@ -97,11 +98,12 @@
 
 ## 2. 核心架构
 
-本仓库没有单一业务调用链，架构核心是「公共能力下沉到 `ld*` 包、底层实现收敛到 `internal/*_` 包」的分层约定：
+本仓库没有单一业务调用链，架构核心是「公共能力下沉到 `ld*` 包、共享底层实现收敛到 `internal/*_i0` 包、单包私有实现收敛到 `ld*/internal/*_i1` 包」的分层约定：
 
-- `internal/*_` 是底层原语（时间解析、context 封装、比较与 buffer 等），不依赖业务，供多个 `ld*` 包共享。
-- `ld*` 公共包在 `internal/*_` 与彼此之上构建；跨包复用应优先使用已有 `ld*` 能力，而不是重新实现。
-- 典型复用关系示例：`ldenv` 的类型转换复用 `ldconv`、tag 解析复用 `ldtags`、字符串命名转换复用 `ldstr`、时间解析复用 `internal/time_`；`ldredis` 的日志走 `ldctx.LogD/E/W` + `ldlog` 字段，错误走 `lderr`。
+- `internal/*_i0` 是仓库级底层原语（时间解析、context 封装、比较与 buffer 等），不依赖业务，供多个 `ld*` 包共享。
+- `ld*/internal/*_i1` 是单个 `ld*` 包的私有实现，仅在所属包内部复用；其依赖方向可以是 `ldxx` 公共包 → `ldxx/internal/*_i1` → `internal/*_i0`。
+- `ld*` 公共包在 `internal/*_i0` 与彼此之上构建；跨包复用应优先使用已有 `ld*` 能力，而不是重新实现。
+- 典型复用关系示例：`ldenv` 的类型转换复用 `ldconv`、tag 解析复用 `ldtags`、字符串命名转换复用 `ldstr`、时间解析复用 `internal/time_i0`；`ldredis` 的日志走 `ldctx.LogD/E/W` + `ldlog` 字段，错误走 `lderr`。
 
 关键公共能力约定：
 
@@ -115,10 +117,10 @@
 
 - 目标 Go 版本为 1.24+，module 路径固定为 `github.com/distroy/ldgo-base`，不要改动。
 - 每个源文件顶部保留 `/* Copyright (C) distroy */` 版权头。
-- 包命名遵循既有约定：公共包使用 `ld*` 前缀，内部实现使用 `internal/*_` 后缀。
-- 类型转换、时间 / Duration 解析、错误码、日志等通用能力必须复用已有 `ld*` 与 `internal/*_` 实现，不重复造轮子。
+- 包命名遵循既有约定：公共包使用 `ld*` 前缀，仓库级内部包使用 `internal/*_i0` 且包名为 `package *_i0`，包内私有包使用 `ld*/internal/*_i1` 且包名为 `package *_i1`。目录名必须与 package name 一致。
+- 类型转换、时间 / Duration 解析、错误码、日志等通用能力必须复用已有 `ld*` 与 `internal/*_i0` 实现，不重复造轮子。
 - 对外公共函数只抛出 `lderr` 体系内归一化后的错误；新增错误码应在 `lderr/errors.go` 中按既有分区与编号规范声明。
-- 时间相关常量（如 `internal/time_` 中的 `TimeLayout`、`DateLayout`）与 Duration 解析口径保持不变，改动前确认所有依赖方。
+- 时间相关常量（如 `internal/time_i0` 中的 `TimeLayout`、`DateLayout`）与 Duration 解析口径保持不变，改动前确认所有依赖方。
 - 不修改 `3rd/` 内第三方源码；不修改或提交 `ggt/` submodule 内部代码与指针变化。
 
 ## 4. 构建、依赖与工具链
@@ -158,7 +160,7 @@ go build ./...
 
 1. 先用 `rg` 或代码检索定位目标符号的调用方、类型定义、测试与相关文档。
 2. 阅读目标模块及其直接依赖，确认包边界、并发 / 生命周期与公共 API 面。
-3. 优先复用现有 `ld*` 与 `internal/*_` 能力，不重复实现类型转换、时间、错误码或日志逻辑。
+3. 优先复用现有 `ld*`、`internal/*_i0` 与 `ld*/internal/*_i1` 能力，不重复实现类型转换、时间、错误码或日志逻辑。
 4. 新增或改动公共 API 时，确认是否引入不必要的参数、全局变量或全局函数；保持 API 面精简，收敛到单一对象或函数。
 5. 修改后检查 `git diff`，确认没有误改 `3rd/`、`ggt/`、生成文件或无关格式化。
 6. 反向检查 Context：若新增、删除或重命名顶层包、文档入口或公共约定，同步更新本文件的上下文索引；确认 Docstring、注释与实现一致，删除失效描述与过时示例。

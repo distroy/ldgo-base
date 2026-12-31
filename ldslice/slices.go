@@ -7,7 +7,7 @@ package ldslice
 import (
 	"slices"
 
-	"github.com/distroy/ldgo-base/internal/cmp_"
+	"github.com/distroy/ldgo-base/internal/cmp_i0"
 )
 
 func IndexFunc[S ~[]V, V any](s S, f func(v V) bool) int {
@@ -15,7 +15,7 @@ func IndexFunc[S ~[]V, V any](s S, f func(v V) bool) int {
 }
 func Index[S ~[]V, V any](s S, x V) int {
 	return slices.IndexFunc(s, func(v V) bool {
-		return cmp_.Compare(v, x) == 0
+		return cmp_i0.Compare(v, x) == 0
 	})
 }
 

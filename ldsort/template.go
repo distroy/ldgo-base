@@ -5,7 +5,7 @@
 package ldsort
 
 import (
-	"github.com/distroy/ldgo-base/internal/cmp_"
+	"github.com/distroy/ldgo-base/internal/cmp_i0"
 )
 
 type sortable interface {
@@ -15,7 +15,7 @@ type sortable interface {
 		~float32 | ~float64
 }
 
-func compare[T sortable](a, b T) int { return cmp_.CompareComparable(a, b) }
+func compare[T sortable](a, b T) int { return cmp_i0.CompareComparable(a, b) }
 
 type slice[T sortable] []T
 

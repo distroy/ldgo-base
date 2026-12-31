@@ -5,9 +5,9 @@
 package ldrbtree
 
 import (
-	"github.com/distroy/ldgo-base/internal/cmp_"
+	"github.com/distroy/ldgo-base/internal/cmp_i0"
 )
 
 func DefaultCompare[T any](a, b T) int {
-	return cmp_.Compare(a, b)
+	return cmp_i0.Compare(a, b)
 }

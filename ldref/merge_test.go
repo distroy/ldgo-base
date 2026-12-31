@@ -9,7 +9,7 @@ import (
 
 	"github.com/distroy/ldgo-base/3rd/convey"
 	"github.com/distroy/ldgo-base/lderr"
-	"github.com/distroy/ldgo-base/ldref/internal/struct1__"
+	"github.com/distroy/ldgo-base/ldref/internal/struct1_i1"
 )
 
 /*
@@ -276,10 +276,10 @@ func benchMergeFunc(b *testing.B, c *benchMergeFuncConfig) {
 		source := objs[1]
 		merge(target, source)
 	}
-	getTarget := func() *struct1__.ItemCardData { return &struct1__.ItemCardData{} }
+	getTarget := func() *struct1_i1.ItemCardData { return &struct1_i1.ItemCardData{} }
 	if !c.emptyTarget {
 		target := DeepClone(objs[0])
-		getTarget = func() *struct1__.ItemCardData { return target }
+		getTarget = func() *struct1_i1.ItemCardData { return target }
 	}
 	b.ResetTimer()
 	b.RunParallel(func(p *testing.PB) {

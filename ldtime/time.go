@@ -7,11 +7,11 @@ package ldtime
 import (
 	"time"
 
-	"github.com/distroy/ldgo-base/internal/time_"
+	"github.com/distroy/ldgo-base/internal/time_i0"
 )
 
 const (
-	layoutDate = time_.DateLayout
+	layoutDate = time_i0.DateLayout
 )
 
 func divisionTimeNum(num *int64, dividend int64) int {
