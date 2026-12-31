@@ -7,13 +7,13 @@ package ldtopk
 import (
 	"sync"
 
-	"github.com/distroy/ldgo-base/internal/cmp_"
+	"github.com/distroy/ldgo-base/internal/cmp_i0"
 )
 
 type LessFunc[T any] = func(a, b T) bool
 
 func defaultLess[T any](a, b T) bool {
-	return cmp_.Compare(a, b) < 0
+	return cmp_i0.Compare(a, b) < 0
 }
 
 func New[T any](k int, less func(a, b T) bool) *Topk[T] {

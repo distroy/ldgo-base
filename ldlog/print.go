@@ -10,8 +10,8 @@ import (
 	"reflect"
 	"sort"
 
-	"github.com/distroy/ldgo-base/internal/cmp_"
-	"github.com/distroy/ldgo-base/ldlog/internal/buf__"
+	"github.com/distroy/ldgo-base/internal/cmp_i0"
+	"github.com/distroy/ldgo-base/ldlog/internal/buf_i1"
 )
 
 var (
@@ -38,7 +38,7 @@ func sprintln(args []any) string {
 		return ""
 	}
 
-	buf := buf__.NewBuffer()
+	buf := buf_i1.NewBuffer()
 
 	fprintArg(buf, args[0])
 	for _, arg := range args[1:] {
@@ -53,7 +53,7 @@ func sprintln(args []any) string {
 	return text
 }
 
-func fprintArg(b *buf__.Buffer, val any) {
+func fprintArg(b *buf_i1.Buffer, val any) {
 	switch v := val.(type) {
 	case fmt.Stringer:
 		b.WriteString(v.String())
@@ -109,7 +109,7 @@ func fprintArg(b *buf__.Buffer, val any) {
 	}
 }
 
-func fprintSlice(b *buf__.Buffer, v reflect.Value) {
+func fprintSlice(b *buf_i1.Buffer, v reflect.Value) {
 	b.WriteString("[")
 	for i := 0; i < v.Len(); i++ {
 		if i != 0 {
@@ -120,7 +120,7 @@ func fprintSlice(b *buf__.Buffer, v reflect.Value) {
 	b.WriteString("]")
 }
 
-func fprintPointer(b *buf__.Buffer, v reflect.Value) {
+func fprintPointer(b *buf_i1.Buffer, v reflect.Value) {
 	p := v.Pointer()
 
 	b.WriteByte('(')
@@ -134,7 +134,7 @@ func fprintPointer(b *buf__.Buffer, v reflect.Value) {
 	b.WriteByte(')')
 }
 
-func fprintStruct(b *buf__.Buffer, v reflect.Value) {
+func fprintStruct(b *buf_i1.Buffer, v reflect.Value) {
 	b.WriteByte('{')
 	for i := 0; i < v.NumField(); i++ {
 		if i > 0 {
@@ -150,7 +150,7 @@ func fprintStruct(b *buf__.Buffer, v reflect.Value) {
 	b.WriteByte('}')
 }
 
-func fprintMap(b *buf__.Buffer, val reflect.Value) {
+func fprintMap(b *buf_i1.Buffer, val reflect.Value) {
 	m := make([][2]reflect.Value, 0, val.Len())
 	for it := val.MapRange(); it.Next(); {
 		m = append(m, [2]reflect.Value{it.Key(), it.Value()})
@@ -174,4 +174,4 @@ type sortedMap [][2]reflect.Value
 
 func (o sortedMap) Len() int           { return len(o) }
 func (o sortedMap) Swap(i, j int)      { o[i], o[j] = o[j], o[i] }
-func (o sortedMap) Less(i, j int) bool { return cmp_.CompareReflect(o[i][0], o[j][0]) <= 0 }
+func (o sortedMap) Less(i, j int) bool { return cmp_i0.CompareReflect(o[i][0], o[j][0]) <= 0 }

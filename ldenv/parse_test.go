@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/distroy/ldgo-base/3rd/convey"
-	"github.com/distroy/ldgo-base/internal/time_"
+	"github.com/distroy/ldgo-base/internal/time_i0"
 	"github.com/distroy/ldgo-base/ldptr"
 	"github.com/distroy/ldgo-base/ldtime"
 )
@@ -48,7 +48,7 @@ func TestParse(t *testing.T) {
 			DbUrl:           "database.db1",
 			DbPort:          10000,
 			DbName:          ldptr.New("test-db"),
-			Time:            ldptr.New(firstRes(time.Parse(time_.TimeLayout, "2026-06-25T23:33:28+0800"))),
+			Time:            ldptr.New(firstRes(time.Parse(time_i0.TimeLayout, "2026-06-25T23:33:28+0800"))),
 			Duration:        time.Minute*1 + time.Second*23,
 			Duration2:       ldtime.Duration(time.Second*5 + time.Millisecond*120),
 		})

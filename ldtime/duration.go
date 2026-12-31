@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/distroy/ldgo-base/3rd/yaml"
-	"github.com/distroy/ldgo-base/internal/time_"
+	"github.com/distroy/ldgo-base/internal/time_i0"
 	"github.com/distroy/ldgo-base/ldconv"
 )
 
@@ -37,9 +37,9 @@ func (d Duration) Seconds() float64             { return d.get().Seconds() }
 func (d Duration) String() string               { return d.get().String() }
 func (d Duration) Truncate(m Duration) Duration { return Duration(d.get().Truncate(m.get())) }
 
-func (d Duration) MarshalJSON() ([]byte, error) { return time_.DurationMarshalJson(d.get()) }
+func (d Duration) MarshalJSON() ([]byte, error) { return time_i0.DurationMarshalJson(d.get()) }
 func (d *Duration) UnmarshalJSON(b []byte) error {
-	dur, err := time_.DurationUnmarshalJson(b)
+	dur, err := time_i0.DurationUnmarshalJson(b)
 	if err == nil {
 		*d.ptr() = dur
 	}
@@ -52,7 +52,7 @@ func (d *Duration) UnmarshalYAML(n *yaml.Node) error {
 	s := n.Value
 	b := ldconv.StrToBytesUnsafe(s)
 
-	dur, err := time_.DurationUnmarshalYaml(b)
+	dur, err := time_i0.DurationUnmarshalYaml(b)
 	if err == nil {
 		*d.ptr() = dur
 	}

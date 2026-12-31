@@ -12,7 +12,7 @@ import (
 	"time"
 
 	"github.com/distroy/ldgo-base/3rd/convey"
-	"github.com/distroy/ldgo-base/internal/time_"
+	"github.com/distroy/ldgo-base/internal/time_i0"
 	"github.com/distroy/ldgo-base/ldptr"
 	"github.com/distroy/ldgo-base/ldtime"
 )
@@ -49,7 +49,7 @@ func (d *Duration) UnmarshalJSON(b []byte) error { return d.get().UnmarshalJSON(
 
 func (d *Duration) String() string { return d.get().String() }
 func (d *Duration) Set(s string) error {
-	n, err := time_.DurationUnmarshalJson([]byte(strconv.Quote(s)))
+	n, err := time_i0.DurationUnmarshalJson([]byte(strconv.Quote(s)))
 	if err != nil {
 		return err
 	}

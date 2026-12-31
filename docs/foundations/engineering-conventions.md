@@ -6,7 +6,10 @@
 
 - Go 版本 1.24+，module 路径固定为 `github.com/distroy/ldgo-base`，不要改动。
 - 每个源文件顶部保留 `/* Copyright (C) distroy */` 版权头。
-- 公共包使用 `ld*` 前缀；仓库内部实现使用 `internal/*_` 后缀（包名带 `_` 后缀），不对外暴露。
+- 公共包使用 `ld*` 前缀，不对外暴露内部实现包。
+- 仓库级共享内部实现位于 `internal/<name>_i0`，包名统一为 `package <name>_i0`，可被本仓库内的多个 `ld*` 包复用。
+- 单个 `ldxx` 包的私有实现位于 `ldxx/internal/<name>_i1`，包名统一为 `package <name>_i1`，仅允许 `ldxx` 及其子树引用。
+- 内部包目录名必须与 package name 一致，`_i0`、`_i1` 分别作为仓库级与包级的私有可见范围后缀，不再使用单独的 `_` 或 `__` 后缀。
 - 不修改 `3rd/` 内第三方源码；不修改或提交 `ggt/` submodule 内部代码与指针变化。
 
 ## 2. 代码风格

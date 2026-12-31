@@ -4,13 +4,13 @@
 
 package ldlog
 
-import "github.com/distroy/ldgo-base/ldlog/internal/handler__"
+import "github.com/distroy/ldgo-base/ldlog/internal/handler_i1"
 
-func GetLevelKey() string  { return handler__.LevelKey }
-func GetCallerKey() string { return handler__.CallerKey }
+func GetLevelKey() string  { return handler_i1.LevelKey }
+func GetCallerKey() string { return handler_i1.CallerKey }
 
-func SetSequenceKey(key string) { handler__.SequenceKey = key }
-func GetSequenceKey() string    { return handler__.SequenceKey }
+func SetSequenceKey(key string) { handler_i1.SequenceKey = key }
+func GetSequenceKey() string    { return handler_i1.SequenceKey }
 
 type Option func(l *core)
 

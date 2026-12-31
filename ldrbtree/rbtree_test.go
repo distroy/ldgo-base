@@ -8,7 +8,7 @@ import (
 	"testing"
 
 	"github.com/distroy/ldgo-base/3rd/convey"
-	"github.com/distroy/ldgo-base/internal/cmp_"
+	"github.com/distroy/ldgo-base/internal/cmp_i0"
 	"github.com/distroy/ldgo-base/ldrand"
 )
 
@@ -88,7 +88,7 @@ func TestRBTree_Insert(t *testing.T) {
 			rbtree := &RBTree[[2]int]{
 				Compare: func(a, b [2]int) int {
 					aa, bb := a, b
-					return cmp_.CompareComparable(aa[0], bb[0])
+					return cmp_i0.CompareComparable(aa[0], bb[0])
 				},
 			}
 			c.So(rbtree.Len(), convey.ShouldEqual, 0)

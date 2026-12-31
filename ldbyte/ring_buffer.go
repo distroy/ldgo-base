@@ -7,7 +7,7 @@ package ldbyte
 import (
 	"io"
 
-	"github.com/distroy/ldgo-base/internal/buf_"
+	"github.com/distroy/ldgo-base/internal/buf_i0"
 )
 
 var (
@@ -20,12 +20,12 @@ func NewRingBuffer(n int) *RingBuffer {
 	}
 	buf := make([]byte, n)
 	return &RingBuffer{
-		buf: buf_.NewRing(buf),
+		buf: buf_i0.NewRing(buf),
 	}
 }
 
 type RingBuffer struct {
-	buf *buf_.Ring[byte]
+	buf *buf_i0.Ring[byte]
 }
 
 func (b RingBuffer) Close() error { return b.buf.Close() }
@@ -42,13 +42,13 @@ func NewBlockingRingBuffer(n int) BlockingRingBuffer {
 		n = 1024
 	}
 	b := BlockingRingBuffer{
-		buf: buf_.NewBlockingRing(make([]byte, n)),
+		buf: buf_i0.NewBlockingRing(make([]byte, n)),
 	}
 	return b
 }
 
 type BlockingRingBuffer struct {
-	buf *buf_.BlockingRing[byte]
+	buf *buf_i0.BlockingRing[byte]
 }
 
 func (b BlockingRingBuffer) Close() error { return b.buf.Close() }

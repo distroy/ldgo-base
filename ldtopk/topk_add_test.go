@@ -9,12 +9,12 @@ import (
 	"testing"
 
 	"github.com/distroy/ldgo-base/3rd/convey"
-	"github.com/distroy/ldgo-base/internal/cmp_"
+	"github.com/distroy/ldgo-base/internal/cmp_i0"
 	"github.com/distroy/ldgo-base/ldrand"
 	"github.com/distroy/ldgo-base/ldsort"
 )
 
-func testTopkAdd[T cmp_.Comparable](c convey.C, n, k int, rand func() T) {
+func testTopkAdd[T cmp_i0.Comparable](c convey.C, n, k int, rand func() T) {
 	name := fmt.Sprintf("n:%d-k:%d", n, k)
 	c.Convey(name, func() {
 		origin := make([]T, 0, n)
@@ -26,8 +26,8 @@ func testTopkAdd[T cmp_.Comparable](c convey.C, n, k int, rand func() T) {
 			topk, _ = TopkAdd(topk, k, x)
 		}
 
-		ldsort.Sort(origin, cmp_.CompareComparable[T])
-		ldsort.Sort(topk, cmp_.CompareComparable[T])
+		ldsort.Sort(origin, cmp_i0.CompareComparable[T])
+		ldsort.Sort(topk, cmp_i0.CompareComparable[T])
 
 		size := min(n, k)
 		origin = origin[:size]
